@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M4tthew - Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #fff;
+    color: #333;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+#bgCanvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 80px;
+    animation: slideDown 0.8s ease;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes titleGlow {
+    0% { 
+        text-shadow: 0 0 10px rgba(0,0,0,0.2);
+        letter-spacing: -2px;
+    }
+    50% { 
+        text-shadow: 0 0 30px rgba(0,0,0,0.4);
+        letter-spacing: 0px;
+    }
+    100% { 
+        text-shadow: 0 0 10px rgba(0,0,0,0.2);
+        letter-spacing: -2px;
+    }
+}
+
+h1 {
+    font-size: 56px;
+    font-weight: 900;
+    margin-bottom: 20px;
+    color: #000;
+    position: relative;
+    display: inline-block;
+    animation: titleGlow 3s ease-in-out infinite;
+}
+
+h1::before {
+    content: 'M4tthew';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    color: #000;
+    opacity: 0.1;
+    animation: float 6s ease-in-out infinite;
+    z-index: -1;
+}
+
+.profile-pic {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f0f0f0, #fafafa);
+    margin: 50px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 120px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+    animation: float 4s ease-in-out infinite;
+    border: 5px solid #e0e0e0;
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-pic::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    border-top: 3px solid #000;
+    animation: spin 20s linear infinite;
+}
+
+.profile-pic::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px dashed rgba(0,0,0,0.1);
+    animation: spinReverse 30s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes spinReverse {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-30px); }
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.98);
+    border: 2px solid #e8e8e8;
+    border-radius: 24px;
+    padding: 50px;
+    margin: 40px 0;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+    transition: all 0.5s ease;
+    opacity: 0;
+    transform: translateY(40px);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: left 0.8s ease;
+}
+
+.card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 24px;
+    background: linear-gradient(135deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.02) 100%);
+    pointer-events: none;
+}
+
+.card:hover::before {
+    left: 100%;
+}
+
+.card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card:hover {
+    border-color: #bbb;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.12);
+    transform: translateY(-8px);
+}
+
+h2 {
+    font-size: 40px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: #000;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: relative;
+    z-index: 2;
+}
+
+h2::after {
+    content: '';
+    flex: 1;
+    height: 3px;
+    background: linear-gradient(90deg, #000 0%, transparent 100%);
+    border-radius: 2px;
+}
+
+.icon {
+    font-size: 40px;
+    animation: bounce 2s ease-in-out infinite;
+    display: inline-block;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(10deg); }
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.95;
+    color: #555;
+    margin: 15px 0;
+    position: relative;
+    z-index: 2;
+}
+
+.skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 30px;
+    position: relative;
+    z-index: 2;
+}
+
+.skill-tag {
+    background: linear-gradient(135deg, #f8f8f8, #fafafa);
+    border: 2px solid #e0e0e0;
+    padding: 16px 24px;
+    border-radius: 14px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: #333;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+}
+
+.skill-tag::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(0, 0, 0, 0.08);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+}
+
+.skill-tag:hover {
+    background: linear-gradient(135deg, #e0e0e0, #e8e8e8);
+    border-color: #000;
+    transform: translateY(-6px) scale(1.1) rotate(-2deg);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.skill-tag:hover::before {
+    width: 200%;
+    height: 200%;
+}
+
+.interests-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+    margin-top: 30px;
+    position: relative;
+    z-index: 2;
+}
+
+.interest-item {
+    background: linear-gradient(135deg, #fafafa, #ffffff);
+    border-left: 6px solid #000;
+    padding: 30px;
+    border-radius: 16px;
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.interest-item::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(0,0,0,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    transition: all 0.8s ease;
+}
+
+.interest-item:hover {
+    background: linear-gradient(135deg, #f0f0f0, #fafafa);
+    transform: translateX(12px) translateY(-8px) rotate(2deg);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+    border-left-color: #333;
+}
+
+.interest-item:hover::before {
+    top: 30%;
+    right: 10%;
+}
+
+.interest-item strong {
+    color: #000;
+    display: block;
+    margin-bottom: 10px;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.interest-item p {
+    margin: 0;
+    color: #777;
+    font-size: 14px;
+}
+
+.timeline {
+    margin-top: 35px;
+    position: relative;
+    padding-left: 40px;
+    z-index: 2;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, #000, #ddd);
+}
+
+.timeline-item {
+    margin-bottom: 35px;
+    position: relative;
+    animation: slideIn 0.8s ease forwards;
+    opacity: 0;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.timeline-item:nth-child(1) { animation-delay: 0.2s; }
+.timeline-item:nth-child(2) { animation-delay: 0.4s; }
+.timeline-item:nth-child(3) { animation-delay: 0.6s; }
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -46px;
+    top: 5px;
+    width: 16px;
+    height: 16px;
+    background: #000;
+    border-radius: 50%;
+    box-shadow: 0 0 0 5px #fff, 0 0 0 8px #e0e0e0;
+    transition: all 0.3s ease;
+}
+
+.timeline-item:hover::before {
+    background: #333;
+    box-shadow: 0 0 0 5px #fff, 0 0 0 8px #000, 0 0 20px rgba(0,0,0,0.3);
+    transform: scale(1.3);
+}
+
+.timeline-item strong {
+    color: #000;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.timeline-item p {
+    margin: 8px 0 0 0;
+    color: #888;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 120px;
+    padding-top: 40px;
+    border-top: 3px solid #e8e8e8;
+    color: #999;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.scroll-indicator {
+    text-align: center;
+    margin-top: 25px;
+    animation: bounce 2s ease-in-out infinite;
+    font-size: 24px;
+}
+
+.scroll-indicator::after {
+    content: '';
+    display: block;
+    margin-top: 10px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #000, transparent);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+@media(max-width:600px){
+    h1 { font-size: 40px; }
+    h2 { font-size: 28px; }
+    h2::after { display: none; }
+    p { font-size: 16px; }
+    .card { padding: 30px; margin: 30px 0; border-radius: 16px; }
+    .profile-pic { width: 180px; height: 180px; font-size: 80px; }
+    .skills { grid-template-columns: repeat(2, 1fr); }
+    .interests-grid { grid-template-columns: 1fr; }
+    .icon { font-size: 28px; }
+}
+</style>
+</head>
+<body>
+<canvas id="bgCanvas"></canvas>
+
+<div class="container">
+    <header>
+        <h1>M4tthew</h1>
+        <div class="profile-pic">💻</div>
+    </header>
+
+    <div class="card">
+        <h2><span class="icon">👋</span>Über mich</h2>
+        <p>Hey! Ich bin M4tthew, ein leidenschaftlicher Schüler mit großem Interesse an Technologie und Webentwicklung. Ich liebe es, neue Projekte umzusetzen und dabei coole Dinge zu lernen.</p>
+        <p>Mein Ziel? Die digitale Welt mitgestalten und innovative Lösungen schaffen! 🚀</p>
+    </div>
+
+    <div class="card">
+        <h2><span class="icon">🛠️</span>Meine Skills</h2>
+        <div class="skills">
+            <div class="skill-tag">HTML & CSS</div>
+            <div class="skill-tag">JavaScript</div>
+            <div class="skill-tag">Web Design</div>
+            <div class="skill-tag">Git & GitHub</div>
+            <div class="skill-tag">Problem Solving</div>
+            <div class="skill-tag">Kreativität</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2><span class="icon">⭐</span>Meine Interessen</h2>
+        <div class="interests-grid">
+            <div class="interest-item">
+                <strong>📚 Bücher & Lernen</strong>
+                <p>Ständig auf der Suche nach neuem Wissen!</p>
+            </div>
+            <div class="interest-item">
+                <strong>🎮 Tech & Gadgets</strong>
+                <p>Die neueste Technologie fasziniert mich!</p>
+            </div>
+            <div class="interest-item">
+                <strong>🎬 Serien & Filme</strong>
+                <p>Prison Break, The Rookie, SWAT, Swagger, Spider-Man</p>
+            </div>
+            <div class="interest-item">
+                <strong>💡 Innovation</strong>
+                <p>Ich liebe es, neue Ideen zu verwirklichen!</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2><span class="icon">🚀</span>Mein Journey</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <strong>Anfänger Phase</strong>
+                <p>Erstes Mal Code geschrieben</p>
+            </div>
+            <div class="timeline-item">
+                <strong>Web Entwicklung</strong>
+                <p>HTML, CSS & JavaScript gelernt</p>
+            </div>
+            <div class="timeline-item">
+                <strong>Jetzt</strong>
+                <p>Coole Projekte umsetzen!</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 M4tthew. Made with ❤️ and JavaScript</p>
+        <div class="scroll-indicator">↓</div>
+    </footer>
+</div>
+
+<script>
+const canvas = document.getElementById('bgCanvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const particles = [];
+const particleCount = 140;
+let mouse = {x: canvas.width/2, y: canvas.height/2};
+
+window.addEventListener('mousemove', e => { 
+    mouse.x = e.x; 
+    mouse.y = e.y; 
+});
+
+for(let i=0; i<particleCount; i++){
+    particles.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        vx: (Math.random()-0.5)*1,
+        vy: (Math.random()-0.5)*1,
+        size: Math.random() * 3 + 1.2,
+        opacity: Math.random() * 0.7 + 0.3
+    });
+}
+
+function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    for(let i=0; i<particles.length; i++){
+        for(let j=i+1; j<particles.length; j++){
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx*dx + dy*dy);
+            if(dist < 220){
+                ctx.strokeStyle = `rgba(0, 0, 0, ${0.3 * (1 - dist/220)})`;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(particles[i].x, particles[i].y);
+                ctx.lineTo(particles[j].x, particles[j].y);
+                ctx.stroke();
+            }
+        }
+
+        const dxm = particles[i].x - mouse.x;
+        const dym = particles[i].y - mouse.y;
+        const distMouse = Math.sqrt(dxm*dxm + dym*dym);
+        if(distMouse < 280){
+            ctx.strokeStyle = `rgba(0, 0, 0, ${0.5 * (1 - distMouse/280)})`;
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+        }
+    }
+
+    particles.forEach(p=>{
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if(p.x<0 || p.x>canvas.width) p.vx *= -1;
+        if(p.y<0 || p.y>canvas.height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+        ctx.fillStyle=`rgba(0, 0, 0, ${p.opacity})`;
+        ctx.fill();
+    });
+
+    requestAnimationFrame(draw);
+}
+draw();
+
+window.addEventListener('resize',()=>{
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+
+const cards = document.querySelectorAll('.card');
+function revealCards(){
+    const triggerBottom = window.innerHeight * 0.85;
+    cards.forEach((card, index) => {
+        const cardTop = card.getBoundingClientRect().top;
+        if(cardTop < triggerBottom){ 
+            setTimeout(() => {
+                card.classList.add('visible');
+            }, index * 100);
+        }
+    });
+}
+
+window.addEventListener('scroll', revealCards);
+window.addEventListener('load', revealCards);
+</script>
+</body>
+</html>
